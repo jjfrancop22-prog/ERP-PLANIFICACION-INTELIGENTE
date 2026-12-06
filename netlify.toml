@@ -25,3 +25,13 @@ Cache-Control = "no-cache, must-revalidate"
 for = "/sgc-chemical.html"
 [headers.values]
 Cache-Control = "no-store, no-cache, must-revalidate"
+
+[[headers]]
+for = "/sgc-chemical-392.html"
+[headers.values]
+Cache-Control = "no-store, no-cache, must-revalidate"
+
+[[headers]]
+for = "/sw.js"
+[headers.values]
+Cache-Control = "no-store, no-cache, must-revalidate"

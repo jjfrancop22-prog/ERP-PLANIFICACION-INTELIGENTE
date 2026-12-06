@@ -1,5 +1,5 @@
 // Versión visible y comprobación de despliegues. Sin escrituras a Firebase.
-export const APP_VERSION = '29.0.391';
+export const APP_VERSION = '29.0.392';
 export const VERSION_URL = '/version.json';
 let lastNotified = '';
 export async function checkForAppUpdate({manual=false}={}) {
@@ -22,7 +22,7 @@ export async function checkForAppUpdate({manual=false}={}) {
     box.innerHTML=`<strong style="display:block;font-size:18px">Nueva versión V${remote} disponible</strong><p style="margin:8px 0 14px">Está usando V${APP_VERSION}. Actualice cuando haya terminado de guardar sus datos. Los consumos y cierres pendientes deben confirmarse antes.</p><div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button type="button" id="psi-update-later" style="padding:10px;border-radius:9px;border:1px solid #b9ceda;background:white">Más tarde</button><button type="button" id="psi-update-now" style="padding:10px;border-radius:9px;border:0;background:#176a95;color:white;font-weight:700">Actualizar aplicación</button></div>`;
     document.body.appendChild(box);
     box.querySelector('#psi-update-later').onclick=()=>box.remove();
-    box.querySelector('#psi-update-now').onclick=()=>window.location.reload();
+    box.querySelector('#psi-update-now').onclick=async()=>{try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch{}window.location.reload()};
     return true;
   } catch(e) {if(manual) console.warn('Comprobación de versión:',e.message);return false;}
 }

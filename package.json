@@ -1,12 +1,13 @@
 {
   "name": "erp-planificacion-nextgen-v29",
-  "version": "29.0.391",
+  "version": "29.0.392",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "postbuild": "node scripts/check-bridge.mjs"
   },
   "dependencies": {
     "firebase": "^12.4.0",
