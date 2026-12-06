@@ -1,21 +1,21 @@
 {
-  "name": "PSI SGC NEXTGEN — Sistema de Gestión de Calidad",
-  "short_name": "PSI SGC",
-  "description": "Sistema de Gestión de Calidad PSI · ISO/IEC 17025",
+  "name": "LAB-PSI Planificaci\u00f3n NextGen",
+  "short_name": "LAB-PSI",
+  "description": "Planificaci\u00f3n y control del laboratorio LAB-PSI",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#102e57",
+  "background_color": "#0a1830",
+  "theme_color": "#0a1830",
   "icons": [
     {
-      "src": "/icons/icon-192.png",
+      "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

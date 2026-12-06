@@ -1,3 +1,1 @@
-// LAB-PSI NEXTGEN PWA: sin caché de datos ni de operaciones Firebase.
-self.addEventListener('install', () => { self.skipWaiting(); });
-self.addEventListener('activate', event => { event.waitUntil(self.clients.claim()); });
+const CACHE='psi-shell-29.0.391';self.addEventListener('install',e=>{self.skipWaiting()});self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('psi-shell-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})())});self.addEventListener('fetch',e=>{if(e.request.mode==='navigate'&&new URL(e.request.url).origin===self.location.origin){e.respondWith(fetch(e.request).catch(()=>new Response('Sin conexión. Conéctese para utilizar LAB-PSI.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})))}});

@@ -1,0 +1,1 @@
+PG0505 V04: propuesta digital no aprobada. Consulta del inventario cargado y expedientes, sin escrituras. No incluye insumos; registros manuales sin stock. PDF completo generado localmente. Sin cambios de reglas. Pendiente cotejar formato original, validar compilación y navegador; conexión SGC en siguiente etapa.
