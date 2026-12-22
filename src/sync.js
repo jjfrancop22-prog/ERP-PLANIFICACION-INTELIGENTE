@@ -315,7 +315,7 @@ export async function readCompetencies(){const snap=await getDocs(query(collecti
 export async function saveCompetencies(uid,areas,adminUid){await setDoc(doc(db,'analystCompetencies',uid),{areas,updatedBy:adminUid,updatedAt:serverTimestamp()});await waitForPendingWrites(db);}
 
 // Planificación: documentos permanentes, baja lógica y concurrencia optimista.
-export const watchPlans=(cb,err)=>watchShared('plans:500',query(collection(db,'plannerAssignments'),limit(500)),cb,err);
+export const watchPlans=(cb,err)=>watchShared('plans:complete',collection(db,'plannerAssignments'),cb,err);
 function planPayload(item){return {date:item.date,analystId:item.analystId,analystName:item.analystName,activityId:item.activityId,activityName:item.activityName,area:item.area,startMin:item.startMin,endMin:item.endMin,durationMin:item.durationMin,timeModel:item.timeModel||'FIJO',sampleCount:Number(item.sampleCount||0),catalogRevision:Number(item.catalogRevision||1),catalogTechnicalVersion:Number(item.catalogTechnicalVersion||1),notes:item.notes||''};}
 export async function savePlan(item,uid,companion=null){
  if(!navigator.onLine)throw Error('Se requiere conexión para planificar.');
@@ -336,7 +336,7 @@ export async function cancelPlan(item,uid){
 }
 
 // Consulta segura: Firestore valida analystId == auth.uid en las reglas.
-export const watchMyPlans=(uid,cb,err)=>watchShared(`myPlans:${uid}:500`,query(collection(db,'plannerAssignments'),where('analystId','==',uid),limit(500)),cb,err);
+export const watchMyPlans=(uid,cb,err)=>watchShared(`myPlans:${uid}:complete`,query(collection(db,'plannerAssignments'),where('analystId','==',uid)),cb,err);
 
 // V29.0.41: transición atómica e idempotente. Nunca se confía en el estado local.
 export async function startJourneyActivity(item,uid){

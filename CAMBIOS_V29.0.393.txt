@@ -1,0 +1,3 @@
+ELISA · Agenda completa
+Se elimina el límite global de 500 asignaciones y el límite individual de 500. Ambos perfiles consultan la misma colección, con filtro de propietario para ANALISTA y permisos existentes. Se mantiene la escucha en tiempo real y el historial. AASS se identifica con el color de absorción atómica. Se corrige la concatenación de bloques visuales. No se modifican datos ni reglas Firebase. El puente químico conserva su protocolo 392 por compatibilidad.
+Validación: sintaxis JavaScript comprobada. Pendiente prueba con Firebase real y compilación con dependencias. La lectura inicial puede aumentar con el histórico; considerar consultas por fecha y paginación en una futura optimización.
